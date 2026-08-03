@@ -38,6 +38,9 @@ This document outlines the technologies and libraries used in the `my-portfolio-
 - **Linting**: ESLint (Checks disabled during build in `next.config.mjs`)
 - **Type Checking**: TypeScript (Checks disabled during build in `next.config.mjs`)
 
+## Architecture
+Este proyecto sigue una arquitectura de **Monolito Modular Multi-Aplicación (Multi-App Modular Monolith)** orientada a **Features** (Clean Architecture), dividiendo responsabilidades entre el cliente público y el panel de administración. Para conocer las reglas exactas de esta organización, lee el archivo [ARCHITECTURE.md](./ARCHITECTURE.md).
+
 ## Additional Configuration Notes
 - **Images**: `unoptimized: true` in `next.config.mjs` (Standard Next.js Image Optimization is disabled, possibly for static export compatibility or cost optimization).
 - **Internationalization (i18n)**: Custom implementation using JSON files (`es.json`, `en.json`) and Context.

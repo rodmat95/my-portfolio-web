@@ -17,12 +17,7 @@ El portafolio está construido utilizando un stack moderno y eficiente:
 
 ## Estructura del Proyecto
 
-- `/app`: Rutas de la aplicación (App Router).
-  - `/admin`: Panel de administración protegido (Server Components + Client Views).
-  - `/(auth)`: Rutas de autenticación (Login, Reset Password).
-- `/components`: Componentes reutilizables.
-- `/lib` & `/utils`: Utilidades y configuración de clientes (Supabase).
-- `/i18n`: Archivos de traducción (JSON).
+El proyecto está organizado bajo una arquitectura de **Monolito Modular Multi-Aplicación (Multi-App Modular Monolith)**. Para obtener un desglose detallado de la estructura de directorios y sus reglas críticas, consulta el archivo de documentación [ARCHITECTURE.md](./ARCHITECTURE.md).
 
 ## Configuración Local
 

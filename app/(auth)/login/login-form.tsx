@@ -2,13 +2,13 @@
 
 import { useState } from 'react'
 import { login } from './actions'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Button } from "@/shared-ui/components/ui/button"
+import { Input } from "@/shared-ui/components/ui/input"
+import { Label } from "@/shared-ui/components/ui/label"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/shared-ui/components/ui/card"
+import { Alert, AlertDescription } from "@/shared-ui/components/ui/alert"
 import { Loader2 } from 'lucide-react'
-import { useLanguage } from '@/context/language-context'
+import { useLanguage } from "@/core/shared/context/language-context"
 
 export function LoginForm() {
   const [error, setError] = useState<string | null>(null)

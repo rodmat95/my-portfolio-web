@@ -35,4 +35,5 @@ Si deseas ponerte en contacto conmigo para colaboraciones o proyectos:
 - **LinkedIn**: [Rodrigo Chavarry](https://www.linkedin.com/in/rodrigochavarry/)
 - **GitHub**: [rodmat95](https://github.com/rodmat95)
 
-> **Nota Técnica**: Si buscas detalles sobre el stack tecnológico, la instalación y el despliegue del proyecto, consulta el archivo [DEPLOY.md](./DEPLOY.md).
+> **Nota Técnica**: Si buscas detalles sobre el stack tecnológico y despliegue del proyecto, consulta el archivo [DEPLOY.md](./DEPLOY.md).
+> Para revisar la estructura de carpetas y la arquitectura de Monolito Modular Multi-Aplicación (Clean Architecture), consulta el archivo [ARCHITECTURE.md](./ARCHITECTURE.md).

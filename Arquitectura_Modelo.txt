@@ -1,0 +1,85 @@
+=========================================================
+ARQUITECTURA MODELO: BI-PROYECTO + CLEAN ARCHITECTURE + FEATURE-DRIVEN
+=========================================================
+
+Esta es la arquitectura estándar recomendada para proyectos con doble propósito (Cliente/Visitante y Dashboard/Admin) organizados bajo Clean Architecture y un patrón Vertical (por Feature).
+
+---------------------------------------------------------
+ESTRUCTURA DE CARPETAS (src/)
+---------------------------------------------------------
+
+src/
+├── apps/                           # Puntos de entrada, enrutamiento y orquestación
+│   ├── client/                     # PROYECTO: VISITANTE / CLIENTE
+│   │   ├── config/                 # Configuración exclusiva del cliente
+│   │   ├── routes/                 # Enrutamiento del cliente
+│   │   ├── layouts/                # Layouts (Header público, Footer)
+│   │   └── ClientApp.tsx           # Componente raíz del Cliente
+│   │
+│   └── admin/                      # PROYECTO: DASHBOARD / ADMIN
+│       ├── config/                 # Configuración exclusiva del admin
+│       ├── routes/                 # Enrutamiento del admin (Protegido por roles)
+│       ├── layouts/                # Layouts (Sidebar admin, Topbar)
+│       └── AdminApp.tsx            # Componente raíz del Admin
+│
+├── core/                           # Código transversal e Infraestructura
+│   ├── shared/                     # COMPARTIDO por ambos proyectos
+│   │   ├── network/                # Cliente HTTP principal (Axios, Fetch, Interceptores)
+│   │   ├── utils/                  # Funciones de utilidad pura (ej. formatCurrency, dates)
+│   │   └── error/                  # Manejo de errores globales y clases base
+│   │
+│   ├── client/                     # EXCLUSIVO del Cliente
+│   │   └── utils/                  # ej. seoHelpers, analytics
+│   │
+│   └── admin/                      # EXCLUSIVO del Admin
+│       └── utils/                  # ej. excelExporter, chartFormatters
+│
+├── features/                       # Módulos de negocio (Vertical Slicing / Clean Architecture)
+│   ├── shared/                     # FEATURES COMPARTIDAS (El núcleo del negocio)
+│   │   ├── auth/                   
+│   │   │   ├── domain/             # Entidades (User) y Casos de uso (Login, Logout)
+│   │   │   ├── data/               # Datasources y Repositorios para Autenticación
+│   │   │   └── presentation/       # Vistas o componentes compartidos de login
+│   │   │
+│   │   └── products/               
+│   │       ├── domain/             # Entidad Product, Repositorio e Interfaces
+│   │       ├── data/               # Datasource API y mapeo de datos DTO -> Entity
+│   │       └── presentation/       # Vistas o componentes diferenciados
+│   │           ├── client_views/   # Vistas para el cliente (ej. ProductCatalog)
+│   │           └── admin_views/    # Vistas para el admin (ej. ProductTable)
+│   │
+│   ├── client/                     # FEATURES EXCLUSIVAS DEL CLIENTE
+│   │   └── cart/                   # Funcionalidad de carrito de compras
+│   │       ├── domain/
+│   │       ├── data/
+│   │       └── presentation/
+│   │
+│   └── admin/                      # FEATURES EXCLUSIVAS DEL ADMIN
+│       └── user-management/        # Gestión de roles y usuarios
+│           ├── domain/
+│           ├── data/
+│           └── presentation/
+│
+└── shared-ui/                      # DESIGN SYSTEM COMPARTIDO (Componentes puros)
+    ├── components/                 # Buttons, Inputs, Modals, Cards, Tables, Spinners
+    ├── hooks/                      # useWindowSize, useTheme, useDebounce
+    └── theme/                      # Colores, tipografías y tokens globales
+
+=========================================================
+PRINCIPIOS Y REGLAS DE ORGANIZACIÓN
+=========================================================
+
+1. CLEAN ARCHITECTURE DENTRO DE CADA FEATURE:
+   Cada subcarpeta de feature (`auth`, `products`, `cart`) contiene 3 capas principales:
+   - domain/: Lógica de negocio pura (Entidades, Interfaces de repositorios, Casos de uso). No depende de librerías externas ni UI.
+   - data/: Implementación de acceso a datos (APIs, LocalStorage, Mappers DTO -> Entidad).
+   - presentation/: Interfaz visual (Páginas, componentes específicos de la feature y estado local).
+
+2. ESCALABILIDAD INTERNA CUANDO EL PROYECTO CRECE:
+   Si una feature crece demasiado (más de 7-10 archivos por carpeta):
+   - Crear Sub-features (ej. `features/products/catalog/` y `features/products/inventory/`).
+   - O agrupar por subtipos conceptuales (ej. `presentation/components/modals/`, `domain/usecases/queries/`).
+
+3. AISLAMIENTO Y REUTILIZACIÓN:
+   - Lo que es común va en `shared/` (`features/shared`, `core/shared`, `shared-ui`).
+   - Lo que pertenece únicamente al cliente o admin va en su respectiva subcarpeta `client/` o `admin/`.

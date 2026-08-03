@@ -1,11 +1,11 @@
 import type React from "react"
 import "@/app/globals.css"
 import { Inter } from "next/font/google"
-import { ThemeProvider } from "@/components/theme-provider"
-import { LanguageProvider } from "@/context/language-context"
-import esTranslations from "@/i18n/es.json"
-import enTranslations from "@/i18n/en.json"
-import { Toaster } from "@/components/ui/sonner"
+import { ThemeProvider } from "@/features/client/portfolio/presentation/components/theme-provider"
+import { LanguageProvider } from "@/core/shared/context/language-context"
+import esTranslations from "@/core/shared/i18n/es.json"
+import enTranslations from "@/core/shared/i18n/en.json"
+import { Toaster } from "@/shared-ui/components/ui/sonner"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -82,7 +82,7 @@ export const metadata = {
     },
   },
   icons: {
-    icon: "/favicon.svg",
+    icon: "/shared/favicon.svg",
   },
   metadataBase: new URL("https://rodmat95.dev"),
 }
