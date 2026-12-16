@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Rodrigo Chavarry (Rodmat95.dev) — Abstract Orbital Flux</title>
+  <!-- * Contenedor squircle organico en tono Editorial Midnight -->
+  <rect id="container" x="0" y="0" width="256" height="256" rx="64" fill="#0F172A" />
+  <g id="symbol">
+    <!-- * Ala orbital 1 (Electric Blue): Impulso, dinamismo y tecnologia -->
+    <path
+      id="flux-wing-blue"
+      fill="#1EA8FF"
+      d="M 128 36
+         C 178.8 36, 220 77.2, 220 128
+         C 220 155, 208.5 179.2, 190 196
+         C 182.5 202.8, 171.2 199.5, 168 190
+         C 165.2 182.2, 169.8 174, 176 168
+         C 185.8 158.6, 192 144.2, 192 128
+         C 192 92.7, 163.3 64, 128 64
+         C 114.5 64, 102 68.2, 91.8 75.5
+         C 83 81.6, 71.5 77.5, 68.8 67.2
+         C 65.8 55.6, 76 45.4, 87.5 40.8
+         C 100 37.6, 113.6 36, 128 36 Z"
+    />
+    <!-- * Ala orbital 2 (Crisp White): Fluidez continua y arquitectura limpia -->
+    <path
+      id="flux-wing-white"
+      fill="#F8FAFC"
+      d="M 128 220
+         C 77.2 220, 36 178.8, 36 128
+         C 36 101, 47.5 76.8, 66 60
+         C 73.5 53.2, 84.8 56.5, 88 66
+         C 90.8 73.8, 86.2 82, 80 88
+         C 70.2 97.4, 64 111.8, 64 128
+         C 64 163.3, 92.7 192, 128 192
+         C 141.5 192, 154 187.8, 164.2 180.5
+         C 173 174.4, 184.5 178.5, 187.2 188.8
+         C 190.2 200.4, 180 210.6, 168.5 215.2
+         C 156 218.4, 142.4 220, 128 220 Z"
+    />
+    <!-- * Nucleo central de energia y conversion -->
+    <circle cx="128" cy="128" r="22" fill="#1EA8FF" opacity="0.85" />
+    <circle cx="128" cy="128" r="11" fill="#F8FAFC" />
+  </g>
+</svg>

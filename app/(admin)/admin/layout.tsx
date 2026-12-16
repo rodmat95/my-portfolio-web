@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { logout } from "@/app/(auth)/login/actions"
 import { Button } from "@/shared-ui/components/ui/button"
-import { LayoutDashboard, FolderKanban, Mail, LogOut } from "lucide-react"
+import { LayoutDashboard, FolderKanban, BrainCircuit, Mail, LogOut } from "lucide-react"
 import { AdminThemeToggle } from "@/features/admin/dashboard/presentation/components/admin-theme-toggle"
 import { AdminLanguageSwitcher } from "@/features/admin/dashboard/presentation/components/admin-language-switcher"
 import { useLanguage } from "@/core/shared/context/language-context"
@@ -39,6 +39,13 @@ export default function AdminLayout({
           >
             <FolderKanban className="size-4" />
             {t('admin.projects')}
+          </Link>
+          <Link 
+            href="/admin/knowledge" 
+            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-muted transition-colors text-sm font-medium"
+          >
+            <BrainCircuit className="size-4" />
+            {t('admin.knowledge')}
           </Link>
           <Link 
             href="/admin/contact" 

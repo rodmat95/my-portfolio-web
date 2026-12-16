@@ -47,14 +47,14 @@ export default function AboutSection() {
                 {/* Gradient overlay for depth */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent rounded-2xl z-10"></div>
 
-                {/* The image */}
+                {/* * Imagen optimizada en WebP con carga diferida (no es LCP) */}
                 <Image
-                  src="/client/images/profile-illustration.png"
-                  alt="Developer illustration"
+                  src="/client/images/profile-illustration.webp"
+                  alt="Ilustración de perfil de Rodrigo Chavarry, desarrollador web full stack"
                   fill
+                  loading="lazy"
                   className="object-cover object-center"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  priority
                 />
 
                 {/* Subtle glow effect */}

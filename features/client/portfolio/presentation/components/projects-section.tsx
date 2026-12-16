@@ -56,7 +56,7 @@ export default function ProjectsSection() {
         const data = await getAllProjects()
         setProjects(data)
       } catch (error) {
-        console.error("Error fetching projects:", error)
+        console.warn("Could not retrieve projects list:", error)
       } finally {
         setLoading(false)
       }

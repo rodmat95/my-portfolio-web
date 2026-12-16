@@ -39,7 +39,7 @@ export default function SkillsSection() {
             </CardHeader>
             <CardContent>
               <ul className="list-disc pl-5 space-y-2">
-                {t("skills.technical.frontend.skills").map((skill: string, index: number) => (
+                {(t("skills.technical.frontend.skills") as unknown as string[]).map((skill: string, index: number) => (
                   <li key={index}>{skill}</li>
                 ))}
               </ul>
@@ -54,7 +54,7 @@ export default function SkillsSection() {
             </CardHeader>
             <CardContent>
               <ul className="list-disc pl-5 space-y-2">
-                {t("skills.technical.backend.skills").map((skill: string, index: number) => (
+                {(t("skills.technical.backend.skills") as unknown as string[]).map((skill: string, index: number) => (
                   <li key={index}>{skill}</li>
                 ))}
               </ul>
@@ -69,7 +69,7 @@ export default function SkillsSection() {
             </CardHeader>
             <CardContent>
               <ul className="list-disc pl-5 space-y-2">
-                {t("skills.technical.database.skills").map((skill: string, index: number) => (
+                {(t("skills.technical.database.skills") as unknown as string[]).map((skill: string, index: number) => (
                   <li key={index}>{skill}</li>
                 ))}
               </ul>
@@ -84,7 +84,7 @@ export default function SkillsSection() {
             </CardHeader>
             <CardContent>
               <ul className="list-disc pl-5 space-y-2">
-                {t("skills.technical.design.skills").map((skill: string, index: number) => (
+                {(t("skills.technical.design.skills") as unknown as string[]).map((skill: string, index: number) => (
                   <li key={index}>{skill}</li>
                 ))}
               </ul>
@@ -99,7 +99,7 @@ export default function SkillsSection() {
             </CardHeader>
             <CardContent>
               <ul className="list-disc pl-5 space-y-2">
-                {t("skills.technical.devops.skills").map((skill: string, index: number) => (
+                {(t("skills.technical.devops.skills") as unknown as string[]).map((skill: string, index: number) => (
                   <li key={index}>{skill}</li>
                 ))}
               </ul>
@@ -114,7 +114,7 @@ export default function SkillsSection() {
             </CardHeader>
             <CardContent>
               <ul className="list-disc pl-5 space-y-2">
-                {t("skills.technical.other.skills").map((skill: string, index: number) => (
+                {(t("skills.technical.other.skills") as unknown as string[]).map((skill: string, index: number) => (
                   <li key={index}>{skill}</li>
                 ))}
               </ul>

@@ -1,6 +1,7 @@
 "use client"
 
 import type React from "react"
+import Link from "next/link"
 
 import { useSmoothScroll } from "@/shared-ui/hooks/use-smooth-scroll"
 import { ThemeToggle } from "@/features/client/portfolio/presentation/components/theme-toggle"
@@ -38,23 +39,29 @@ export default function Footer() {
             </a>
           </div>
 
-          <nav className="flex flex-wrap justify-center gap-x-8 gap-y-4 mb-6 md:mb-0">
+          <nav aria-label="Navegación del pie de página" className="flex flex-wrap justify-center gap-x-8 gap-y-4 mb-6 md:mb-0">
             {navigationItems.map((item) => (
               <a
                 key={item.href}
                 href={`#${item.href}`}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className="text-sm text-foreground/70 hover:text-primary transition-colors"
+                className="text-sm text-foreground/75 hover:text-primary transition-colors py-2"
               >
                 {item.label}
               </a>
             ))}
+            <Link
+              href="/privacidad"
+              className="text-sm text-foreground/75 hover:text-primary transition-colors py-2"
+            >
+              Privacidad
+            </Link>
           </nav>
 
           <div className="flex items-center gap-4">
             <LanguageSwitcher />
             <ThemeToggle />
-            <div className="text-sm text-foreground/60">
+            <div className="text-sm text-foreground/75">
               © {new Date().getFullYear()} {t("footer.rights")}
             </div>
           </div>

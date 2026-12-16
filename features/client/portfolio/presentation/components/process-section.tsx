@@ -25,7 +25,7 @@ export default function ProcessSection() {
             <div className="mt-4 space-y-2">
               <h4 className="font-medium">{t("process.steps.discovery.activities")}</h4>
               <ul className="list-disc pl-5 text-sm text-muted-foreground">
-                {t("process.steps.discovery.activitiesList").map((activity: string, index: number) => (
+                {(t("process.steps.discovery.activitiesList") as unknown as string[]).map((activity: string, index: number) => (
                   <li key={index}>{activity}</li>
                 ))}
               </ul>
@@ -47,7 +47,7 @@ export default function ProcessSection() {
             <div className="mt-4 space-y-2">
               <h4 className="font-medium">{t("process.steps.research.activities")}</h4>
               <ul className="list-disc pl-5 text-sm text-muted-foreground">
-                {t("process.steps.research.activitiesList").map((activity: string, index: number) => (
+                {(t("process.steps.research.activitiesList") as unknown as string[]).map((activity: string, index: number) => (
                   <li key={index}>{activity}</li>
                 ))}
               </ul>
@@ -69,7 +69,7 @@ export default function ProcessSection() {
             <div className="mt-4 space-y-2">
               <h4 className="font-medium">{t("process.steps.design.activities")}</h4>
               <ul className="list-disc pl-5 text-sm text-muted-foreground">
-                {t("process.steps.design.activitiesList").map((activity: string, index: number) => (
+                {(t("process.steps.design.activitiesList") as unknown as string[]).map((activity: string, index: number) => (
                   <li key={index}>{activity}</li>
                 ))}
               </ul>
@@ -91,7 +91,7 @@ export default function ProcessSection() {
             <div className="mt-4 space-y-2">
               <h4 className="font-medium">{t("process.steps.development.activities")}</h4>
               <ul className="list-disc pl-5 text-sm text-muted-foreground">
-                {t("process.steps.development.activitiesList").map((activity: string, index: number) => (
+                {(t("process.steps.development.activitiesList") as unknown as string[]).map((activity: string, index: number) => (
                   <li key={index}>{activity}</li>
                 ))}
               </ul>
@@ -113,7 +113,7 @@ export default function ProcessSection() {
             <div className="mt-4 space-y-2">
               <h4 className="font-medium">{t("process.steps.testing.activities")}</h4>
               <ul className="list-disc pl-5 text-sm text-muted-foreground">
-                {t("process.steps.testing.activitiesList").map((activity: string, index: number) => (
+                {(t("process.steps.testing.activitiesList") as unknown as string[]).map((activity: string, index: number) => (
                   <li key={index}>{activity}</li>
                 ))}
               </ul>
@@ -135,7 +135,7 @@ export default function ProcessSection() {
             <div className="mt-4 space-y-2">
               <h4 className="font-medium">{t("process.steps.launch.activities")}</h4>
               <ul className="list-disc pl-5 text-sm text-muted-foreground">
-                {t("process.steps.launch.activitiesList").map((activity: string, index: number) => (
+                {(t("process.steps.launch.activitiesList") as unknown as string[]).map((activity: string, index: number) => (
                   <li key={index}>{activity}</li>
                 ))}
               </ul>
@@ -147,7 +147,7 @@ export default function ProcessSection() {
         <h3 className="text-xl font-bold mb-4">{t("process.problemSolving.title")}</h3>
         <p className="text-muted-foreground mb-6">{t("process.problemSolving.description")}</p>
         <ol className="space-y-4">
-          {t("process.problemSolving.steps").map((step: any, index: number) => (
+          {(t("process.problemSolving.steps") as unknown as any[]).map((step: any, index: number) => (
             <li key={index} className="flex gap-3">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border bg-background text-sm font-medium">
                 {index + 1}

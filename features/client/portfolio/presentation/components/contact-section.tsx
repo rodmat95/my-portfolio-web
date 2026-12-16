@@ -3,7 +3,9 @@
 import type React from "react"
 
 import { useState } from "react"
+import Link from "next/link"
 import { motion } from "framer-motion"
+import { track } from "@vercel/analytics"
 import { Input } from "@/shared-ui/components/ui/input"
 import { Textarea } from "@/shared-ui/components/ui/textarea"
 import { Label } from "@/shared-ui/components/ui/label"
@@ -11,32 +13,47 @@ import { Github, Linkedin, Mail } from "lucide-react"
 
 import { useLanguage } from "@/core/shared/context/language-context"
 import { submitContactForm } from "@/core/shared/lib/actions"
-import { toast } from "sonner"
+import { toast } from "@/shared-ui/components/ui/sileo"
 
 export default function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [formLoadedAt, setFormLoadedAt] = useState(() => Date.now())
   const { t } = useLanguage()
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setIsSubmitting(true)
 
-    try {
-      const formData = new FormData(e.currentTarget)
-      
-      const response = await submitContactForm(formData)
+    const formData = new FormData(e.currentTarget)
 
-      if (response.success) {
-        setSubmitted(true)
-        toast.success(response.message)
-      } else {
-        toast.error(response.message)
-        console.error("❌ Error en el envío:", response.errors)
+    const submitPromise = async () => {
+      const response = await submitContactForm(formData)
+      if (!response.success) {
+        throw new Error(response.message || t("contact.form.error") || "Error al enviar el mensaje")
       }
+      setSubmitted(true)
+      track("contact_form_submit")
+      return response.message
+    }
+
+    try {
+      await toast.promise(submitPromise(), {
+        loading: {
+          title: t("contact.form.sending") || "Enviando...",
+          description: t("contact.form.sendingDescription") || "Tu mensaje está en camino."
+        },
+        success: (message: string) => ({
+          title: t("contact.form.success") || "¡Mensaje enviado!",
+          description: message || t("contact.form.successDescription") || "Gracias por contactarme."
+        }),
+        error: (err: any) => ({
+          title: t("contact.form.errorTitle") || "Error en el envío",
+          description: err.message || t("contact.form.error") || "Inténtalo de nuevo."
+        })
+      })
     } catch (error) {
-      console.error("❌ Error inesperado:", error)
-      toast.error(t("contact.form.error") || "Error al enviar el mensaje")
+      console.error("❌ Error en el envío del formulario:", error)
     } finally {
       setIsSubmitting(false)
     }
@@ -59,10 +76,10 @@ export default function ContactSection() {
             <div className="space-y-6">
               <a href="mailto:rodmat0905@gmail.com" className="flex items-center group">
                 <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-4 group-hover:bg-primary/20 transition-colors">
-                  <Mail className="w-5 h-5 text-primary" />
+                  <Mail className="w-5 h-5 text-primary" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="text-sm text-foreground/60">{t("contact.contactInfo.email")}</div>
+                  <div className="text-sm text-foreground/75">{t("contact.contactInfo.email")}</div>
                   <div className="font-medium group-hover:text-primary transition-colors">rodmat0905@gmail.com</div>
                 </div>
               </a>
@@ -74,10 +91,10 @@ export default function ContactSection() {
                 className="flex items-center group"
               >
                 <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-4 group-hover:bg-primary/20 transition-colors">
-                  <Github className="w-5 h-5 text-primary" />
+                  <Github className="w-5 h-5 text-primary" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="text-sm text-foreground/60">{t("contact.contactInfo.github")}</div>
+                  <div className="text-sm text-foreground/75">{t("contact.contactInfo.github")}</div>
                   <div className="font-medium group-hover:text-primary transition-colors">github.com/rodmat95</div>
                 </div>
               </a>
@@ -89,10 +106,10 @@ export default function ContactSection() {
                 className="flex items-center group"
               >
                 <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-4 group-hover:bg-primary/20 transition-colors">
-                  <Linkedin className="w-5 h-5 text-primary" />
+                  <Linkedin className="w-5 h-5 text-primary" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="text-sm text-foreground/60">{t("contact.contactInfo.linkedin")}</div>
+                  <div className="text-sm text-foreground/75">{t("contact.contactInfo.linkedin")}</div>
                   <div className="font-medium group-hover:text-primary transition-colors">
                     linkedin.com/in/rodrigochavarry
                   </div>
@@ -102,8 +119,8 @@ export default function ContactSection() {
 
             <div className="mt-12 pt-8 border-t">
               <p className="text-lg font-medium mb-2">{t("contact.tagline")}</p>
-              <p className="text-foreground/60">
-                {t("contact.availability")} {new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })}
+              <p className="text-foreground/75">
+                {t("contact.availability")} {new Date().toLocaleDateString("es-PE", { month: "long", year: "numeric" })}
               </p>
             </div>
           </motion.div>
@@ -120,14 +137,27 @@ export default function ContactSection() {
                 <h3 className="text-editorial-sm mb-4">{t("contact.form.success")}</h3>
                 <p className="text-foreground/70 mb-6">{t("contact.form.successDescription")}</p>
                 <button
-                  onClick={() => setSubmitted(false)}
-                  className="inline-flex items-center justify-center h-10 px-4 py-2 rounded-md text-sm font-medium transition-all bg-primary text-primary-foreground hover:bg-primary/90"
+                  onClick={() => {
+                    setSubmitted(false)
+                    setFormLoadedAt(Date.now())
+                  }}
+                  className="inline-flex items-center justify-center h-11 px-4 py-2 rounded-md text-sm font-medium transition-all bg-primary text-primary-foreground hover:bg-primary/90"
                 >
                   {t("contact.form.send")}
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6 bg-secondary/30 rounded-lg p-8">
+                {/* * Campos ocultos anti-spam (honeypot y marca de tiempo) */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="sr-only"
+                />
+                <input type="hidden" name="formLoadedAt" value={formLoadedAt} />
                 <div className="space-y-2">
                   <Label htmlFor="name">{t("contact.form.name")}</Label>
                   <Input
@@ -170,6 +200,14 @@ export default function ContactSection() {
                 >
                   {isSubmitting ? t("contact.form.sending") : t("contact.form.send")}
                 </button>
+
+                <p className="text-xs text-foreground/75 text-center">
+                  Al enviar este formulario aceptas el tratamiento de tus datos únicamente para responder tu consulta, según la{" "}
+                  <Link href="/privacidad" className="underline hover:text-primary transition-colors">
+                    Política de Privacidad
+                  </Link>
+                  .
+                </p>
               </form>
             )}
           </motion.div>

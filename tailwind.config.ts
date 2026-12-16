@@ -160,7 +160,7 @@ const config = {
   },
   plugins: [
     require("tailwindcss-animate"),
-    ({ addBase, theme }) => {
+    ({ addBase, theme }: { addBase: (base: Record<string, any>) => void; theme: (path: string, defaultValue?: any) => any }) => {
       addBase({
         // Remove focus ring from all interactive elements
         'button:focus, [type="button"]:focus, [type="reset"]:focus, [type="submit"]:focus': {

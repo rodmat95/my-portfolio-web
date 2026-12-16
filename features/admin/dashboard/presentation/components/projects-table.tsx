@@ -8,7 +8,7 @@ import { deleteProject, toggleProjectFeatured } from "@/app/(admin)/admin/projec
 import { useLanguage } from "@/core/shared/context/language-context"
 import { Switch } from "@/shared-ui/components/ui/switch"
 import { useTransition } from "react"
-import { toast } from "sonner"
+import { toast } from "@/shared-ui/components/ui/sileo"
 
 // * [TYPE] Project definition
 interface Project {
@@ -64,7 +64,7 @@ export function ProjectsTable({ projects }: { projects: Project[] | null }) {
                         <span className="sr-only">Edit</span>
                       </Link>
                     </Button>
-                    <DeleteButton id={project.id} />
+                    <DeleteButton id={project.id} title={project.title} />
                   </div>
                 </TableCell>
               </TableRow>
@@ -83,18 +83,52 @@ export function ProjectsTable({ projects }: { projects: Project[] | null }) {
   )
 }
 
-function DeleteButton({ id }: { id: number }) {
+function DeleteButton({ id, title }: { id: number; title: string }) {
   const { t } = useLanguage()
-  // ! [WARNING] Ensure ID is passed as string if expected by action, or cast to any to satisfy TS for server action usage
-  const deleteAction = deleteProject.bind(null, id.toString()) as any
+  const [isPending, startTransition] = useTransition()
+
+  const handleDelete = () => {
+    const confirmMessage = t('admin.projectsView.confirmDelete') || `¿Estás seguro de que deseas eliminar el proyecto "${title}"?`
+    if (!confirm(confirmMessage)) return
+
+    startTransition(async () => {
+      const deletePromise = async () => {
+        const result = await deleteProject(id.toString()) as any
+        if (result?.error) {
+          throw new Error(result.error)
+        }
+        return result
+      }
+
+      await toast.promise(deletePromise(), {
+        loading: {
+          title: "Eliminando...",
+          description: `Eliminando el proyecto "${title}".`
+        },
+        success: {
+          title: "Proyecto eliminado",
+          description: `El proyecto "${title}" ha sido eliminado correctamente.`
+        },
+        error: (err: any) => ({
+          title: "Error al eliminar",
+          description: err.message || "No se pudo eliminar el proyecto."
+        })
+      })
+    })
+  }
 
   return (
-    <form action={deleteAction}>
-      <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" title={t('admin.projectsView.table.delete')}>
-        <Trash className="size-4" />
-        <span className="sr-only">Delete</span>
-      </Button>
-    </form>
+    <Button
+      variant="ghost"
+      size="icon"
+      className="text-destructive hover:text-destructive"
+      title={t('admin.projectsView.table.delete')}
+      onClick={handleDelete}
+      disabled={isPending}
+    >
+      <Trash className="size-4" />
+      <span className="sr-only">Delete</span>
+    </Button>
   )
 }
 
@@ -103,12 +137,28 @@ function FeaturedToggle({ project }: { project: Project }) {
 
   const handleToggle = (checked: boolean) => {
     startTransition(async () => {
-      const result = await toggleProjectFeatured(project.id, checked)
-      if (result?.error) {
-        toast.error(result.error)
-      } else {
-        toast.success(`Project "${project.title}" ${checked ? 'featured' : 'unfeatured'}`)
+      const actionPromise = async () => {
+        const result = await toggleProjectFeatured(project.id, checked)
+        if (result?.error) {
+          throw new Error(result.error)
+        }
+        return result
       }
+
+      await toast.promise(actionPromise(), {
+        loading: {
+          title: "Actualizando...",
+          description: `Actualizando estado de destacado para "${project.title}".`
+        },
+        success: {
+          title: "Proyecto actualizado",
+          description: `"${project.title}" ahora ${checked ? 'está destacado' : 'ya no está destacado'}.`
+        },
+        error: (err: any) => ({
+          title: "Error al actualizar",
+          description: err.message || "No se pudo cambiar el estado de destacado."
+        })
+      })
     })
   }
 
