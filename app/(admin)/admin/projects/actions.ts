@@ -5,6 +5,44 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
 
+const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024
+const ALLOWED_IMAGE_MIME_TYPES = new Set([
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/avif',
+])
+const ALLOWED_IMAGE_EXTENSIONS = new Set(['jpg', 'jpeg', 'png', 'webp', 'avif'])
+
+// * Verifica sesión autenticada en servidor antes de ejecutar mutaciones administrativas
+async function requireAuthenticatedClient() {
+  const supabase = await createClient()
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser()
+
+  if (error || !user) {
+    return { supabase: null, error: 'Sesión no autorizada' }
+  }
+
+  return { supabase, error: null }
+}
+
+// * Valida extensión, tipo MIME y tamaño máximo de imágenes subidas al bucket
+function validateImageUpload(file: File): string | null {
+  if (file.size > MAX_IMAGE_SIZE_BYTES) {
+    return 'La imagen supera el tamaño máximo permitido de 5 MB'
+  }
+
+  const fileExt = file.name.split('.').pop()?.toLowerCase() ?? ''
+  if (!ALLOWED_IMAGE_EXTENSIONS.has(fileExt) || !ALLOWED_IMAGE_MIME_TYPES.has(file.type)) {
+    return 'Formato de imagen no permitido. Usa JPG, PNG, WebP o AVIF'
+  }
+
+  return null
+}
+
 // Validation schema
 const projectSchema = z.object({
   title: z.string().min(2, "Title is required"),
@@ -30,8 +68,11 @@ function slugify(text: string) {
 }
 
 export async function createProject(formData: FormData) {
-  const supabase = await createClient()
-  
+  const { supabase, error: authError } = await requireAuthenticatedClient()
+  if (!supabase || authError) {
+    return { error: authError ?? 'No autorizado' }
+  }
+
   const title = formData.get('title') as string
   const techString = formData.get('technologies') as string
   const technologies = techString.split(',').map(t => t.trim()).filter(Boolean)
@@ -40,8 +81,13 @@ export async function createProject(formData: FormData) {
   let imageUrl = ''
 
   if (file && file.size > 0) {
+    const validationError = validateImageUpload(file)
+    if (validationError) {
+      return { error: validationError }
+    }
+
     const slug = slugify(title)
-    const fileExt = file.name.split('.').pop()
+    const fileExt = file.name.split('.').pop()?.toLowerCase()
     const fileName = `${slug}-${Date.now()}.${fileExt}`
     
     // Upload to 'portfolio' bucket
@@ -91,8 +137,11 @@ export async function createProject(formData: FormData) {
 }
 
 export async function updateProject(id: string, formData: FormData) {
-  const supabase = await createClient()
-  
+  const { supabase, error: authError } = await requireAuthenticatedClient()
+  if (!supabase || authError) {
+    return { error: authError ?? 'No autorizado' }
+  }
+
   const title = formData.get('title') as string
   const techString = formData.get('technologies') as string
   const technologies = techString.split(',').map(t => t.trim()).filter(Boolean)
@@ -102,8 +151,13 @@ export async function updateProject(id: string, formData: FormData) {
   let imageUrl = existingImage
 
   if (file && file.size > 0) {
+    const validationError = validateImageUpload(file)
+    if (validationError) {
+      return { error: validationError }
+    }
+
     const slug = slugify(title)
-    const fileExt = file.name.split('.').pop()
+    const fileExt = file.name.split('.').pop()?.toLowerCase()
     const fileName = `${slug}-${Date.now()}.${fileExt}`
     
     // Upload new image
@@ -156,7 +210,10 @@ export async function updateProject(id: string, formData: FormData) {
 }
 
 export async function deleteProject(id: string) {
-  const supabase = await createClient()
+  const { supabase, error: authError } = await requireAuthenticatedClient()
+  if (!supabase || authError) {
+    return { error: authError ?? 'No autorizado' }
+  }
   
   // Optional: Delete image from storage if we wanted to be clean, 
   // but keeping it simple for now as we don't track the filename directly in DB reliably enough without parsing.
@@ -172,7 +229,10 @@ export async function deleteProject(id: string) {
 }
 
 export async function toggleProjectFeatured(id: number, featured: boolean) {
-  const supabase = await createClient()
+  const { supabase, error: authError } = await requireAuthenticatedClient()
+  if (!supabase || authError) {
+    return { error: authError ?? 'No autorizado' }
+  }
   
   const { error } = await supabase
     .from('projects')

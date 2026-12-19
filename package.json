@@ -6,7 +6,7 @@
     "dev": "next dev -H rodmat95.test",
     "build": "next build",
     "start": "next start -H rodmat95.test",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@emotion/is-prop-valid": "latest",
