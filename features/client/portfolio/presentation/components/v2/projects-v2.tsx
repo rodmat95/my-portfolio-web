@@ -5,6 +5,30 @@ import Image from "next/image"
 import { ExternalLink, Github, Search } from "lucide-react"
 import { useLanguage } from "@/core/shared/context/language-context"
 import { getAllProjects, projectCategories, type Project } from "@/core/shared/lib/projects"
+import { useProjectImage } from "@/features/client/portfolio/presentation/hooks/use-project-image"
+
+function ProjectCardImage({ project }: { project: Project }) {
+  const imageSrc = useProjectImage(project.image, project.live_url)
+
+  if (!imageSrc) {
+    return (
+      <div className="flex h-full items-center justify-center text-xs text-muted-foreground">
+        Sin vista previa
+      </div>
+    )
+  }
+
+  return (
+    <Image
+      src={imageSrc}
+      alt={project.title}
+      fill
+      unoptimized={!project.image}
+      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+      className="object-cover transition-transform duration-300 group-hover:scale-105"
+    />
+  )
+}
 import ProjectDetailModal from "@/features/client/portfolio/presentation/components/project-detail-modal"
 
 // * Galería de proyectos V2 conectada a Supabase con filtro por categoría y búsqueda
@@ -113,19 +137,7 @@ export default function ProjectsV2() {
                 onClick={() => setSelectedProject(project)}
                 className="relative aspect-video w-full overflow-hidden bg-muted text-left"
               >
-                {project.image ? (
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="flex h-full items-center justify-center text-xs text-muted-foreground">
-                    Sin vista previa
-                  </div>
-                )}
+                <ProjectCardImage project={project} />
               </button>
 
               <div className="flex flex-1 flex-col justify-between p-5 space-y-4">

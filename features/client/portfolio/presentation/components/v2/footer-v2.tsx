@@ -12,7 +12,7 @@ export default function FooterV2() {
     <footer className="border-t border-border/60 py-10">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row">
         <p className="text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Rodrigo Chavarry (Rodmat95). {t("footer.rights")}
+          © {new Date().getFullYear()} Rodrigo Chavarry. {t("footer.rights")}
         </p>
 
         <div className="flex items-center gap-5">

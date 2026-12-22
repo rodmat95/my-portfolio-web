@@ -8,6 +8,7 @@ import { Badge } from "@/shared-ui/components/ui/badge"
 import { Skeleton } from "@/shared-ui/components/ui/skeleton"
 import { useLanguage } from "@/core/shared/context/language-context"
 import type { Project } from "@/core/shared/lib/projects"
+import { useProjectImage } from "@/features/client/portfolio/presentation/hooks/use-project-image"
 
 interface ProjectDetailModalProps {
   project: Project | null
@@ -16,6 +17,7 @@ interface ProjectDetailModalProps {
 
 export default function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps) {
   const { t } = useLanguage()
+  const resolvedImage = useProjectImage(project?.image, project?.live_url)
   const modalRef = useRef<HTMLDivElement>(null)
   const [headerOffset, setHeaderOffset] = useState("5rem")
   const [imageLoaded, setImageLoaded] = useState(false)
@@ -131,9 +133,10 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
                 )}
 
                 <Image
-                  src={project.image || "/shared/placeholder.svg?height=800&width=600"}
+                  src={resolvedImage || "/shared/placeholder.svg?height=800&width=600"}
                   alt={project.title}
                   fill
+                  unoptimized={!project.image}
                   className={`object-cover object-center transition-opacity duration-500 ${imageLoaded && !isLoading ? "opacity-100" : "opacity-0"
                     }`}
                   onLoad={handleImageLoad}

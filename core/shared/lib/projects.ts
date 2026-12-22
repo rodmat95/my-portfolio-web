@@ -21,7 +21,11 @@ export const projectCategories = ["all", "web", "ecommerce", "desktop", "mobile"
 // Fetch all projects from Supabase
 export async function getAllProjects(): Promise<Project[]> {
   try {
-    const { data, error } = await supabase.from("projects").select("*").order("created_at", { ascending: false })
+    const { data, error } = await supabase
+      .from("projects")
+      .select("*")
+      .order("featured", { ascending: false })
+      .order("created_at", { ascending: false })
 
     if (error) {
       console.warn("Could not load projects from Supabase:", error.message || error.details || error)
@@ -67,6 +71,7 @@ export async function getProjectsByCategory(category: string): Promise<Project[]
       .from("projects")
       .select("*")
       .eq("category", category)
+      .order("featured", { ascending: false })
       .order("created_at", { ascending: false })
 
     if (error) {

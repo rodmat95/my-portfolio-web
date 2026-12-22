@@ -7,6 +7,7 @@ import { Badge } from "@/shared-ui/components/ui/badge"
 import { Skeleton } from "@/shared-ui/components/ui/skeleton"
 import { useLanguage } from "@/core/shared/context/language-context"
 import type { Project } from "@/core/shared/lib/projects"
+import { useProjectImage } from "@/features/client/portfolio/presentation/hooks/use-project-image"
 
 interface ProjectCardCompactProps {
   project: Project
@@ -15,6 +16,7 @@ interface ProjectCardCompactProps {
 }
 
 export default function ProjectCardCompact({ project, index, onClick }: ProjectCardCompactProps) {
+  const resolvedImage = useProjectImage(project.image, project.live_url)
   const [isHovered, setIsHovered] = useState(false)
   const [imageLoaded, setImageLoaded] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
@@ -91,9 +93,10 @@ export default function ProjectCardCompact({ project, index, onClick }: ProjectC
 
         {/* Image */}
         <Image
-          src={project.image || "/shared/placeholder.svg?height=800&width=600"}
+          src={resolvedImage || "/shared/placeholder.svg?height=800&width=600"}
           alt={project.title}
           fill
+          unoptimized={!project.image}
           className={`object-cover object-top transition-all duration-500 group-hover:scale-105 ${
             imageLoaded && !isLoading ? "opacity-100" : "opacity-0"
           }`}
