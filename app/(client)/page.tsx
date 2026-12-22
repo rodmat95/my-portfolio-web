@@ -1,29 +1,25 @@
 "use client"
 
-import StickyNav from "@/features/client/portfolio/presentation/components/sticky-nav"
-import HeroSection from "@/features/client/portfolio/presentation/components/hero-section"
-import ProjectsSection from "@/features/client/portfolio/presentation/components/projects-section"
-import AboutSection from "@/features/client/portfolio/presentation/components/about-section"
-import ServicesSection from "@/features/client/portfolio/presentation/components/services-section"
-import ContactSection from "@/features/client/portfolio/presentation/components/contact-section"
-import Footer from "@/features/client/portfolio/presentation/components/footer"
 import { useEffect } from "react"
-import { useLanguage } from "@/core/shared/context/language-context"
+import NavbarV2 from "@/features/client/portfolio/presentation/components/v2/navbar-v2"
+import HeroV2 from "@/features/client/portfolio/presentation/components/v2/hero-v2"
+import ProjectsV2 from "@/features/client/portfolio/presentation/components/v2/projects-v2"
+import AboutV2 from "@/features/client/portfolio/presentation/components/v2/about-v2"
+import ServicesV2 from "@/features/client/portfolio/presentation/components/v2/services-v2"
+import ContactV2 from "@/features/client/portfolio/presentation/components/v2/contact-v2"
+import FooterV2 from "@/features/client/portfolio/presentation/components/v2/footer-v2"
 
+// * Página principal del portafolio con el rediseño V2 (Editorial Tech & Bento Grid)
 export default function Home() {
-  const { t } = useLanguage()
-
-  // * [LOGIC] Smooth scrolling setup
   useEffect(() => {
-    if (typeof window === "undefined") return // ? [INFO] Prevent SSR errors
-    // * [LOGIC] Handle initial hash in URL
+    if (typeof window === "undefined") return
     const hash = window.location.hash
     if (hash) {
       const id = hash.replace("#", "")
       const element = document.getElementById(id)
       if (element) {
         setTimeout(() => {
-          const yOffset = -80 // ? [CONFIG] Header height offset
+          const yOffset = -88
           const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset
           window.scrollTo({ top: y, behavior: "smooth" })
         }, 100)
@@ -32,18 +28,18 @@ export default function Home() {
   }, [])
 
   return (
-    <div className="relative">
-      <StickyNav />
+    <div className="min-h-screen bg-background text-foreground">
+      <NavbarV2 />
 
       <main>
-        <HeroSection />
-        <ProjectsSection />
-        <AboutSection />
-        <ServicesSection />
-        <ContactSection />
+        <HeroV2 />
+        <ProjectsV2 />
+        <AboutV2 />
+        <ServicesV2 />
+        <ContactV2 />
       </main>
 
-      <Footer />
+      <FooterV2 />
     </div>
   )
 }

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     template: "%s | Rodrigo Chavarry",
   },
   description:
-    "Portafolio profesional de Rodrigo Chavarry. Desarrollo aplicaciones web modernas, rápidas y escalables con React, Next.js y TypeScript desde Perú.",
+    "Portafolio profesional de Rodrigo Chavarry. Desarrollo aplicaciones web modernas, rápidas y escalables con React, Next.js y TypeScript.",
   alternates: {
     canonical: "/",
   },
@@ -51,7 +51,6 @@ export const metadata: Metadata = {
     "Portafolio Web",
     "Rodrigo Chavarry",
     "Rodmat95",
-    "Desarrollador Web Perú",
   ],
   authors: [{ name: "Rodrigo Chavarry", url: SITE_URL }],
   creator: "Rodrigo Chavarry",
