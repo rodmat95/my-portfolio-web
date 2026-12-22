@@ -1,13 +1,13 @@
 "use client"
 
 import { useEffect } from "react"
-import NavbarV2 from "@/features/client/portfolio/presentation/components/v2/navbar-v2"
-import HeroV2 from "@/features/client/portfolio/presentation/components/v2/hero-v2"
-import ProjectsV2 from "@/features/client/portfolio/presentation/components/v2/projects-v2"
-import AboutV2 from "@/features/client/portfolio/presentation/components/v2/about-v2"
-import ServicesV2 from "@/features/client/portfolio/presentation/components/v2/services-v2"
-import ContactV2 from "@/features/client/portfolio/presentation/components/v2/contact-v2"
-import FooterV2 from "@/features/client/portfolio/presentation/components/v2/footer-v2"
+import NavbarV2 from "@/features/client/portfolio/presentation/components/navbar"
+import HeroV2 from "@/features/client/portfolio/presentation/components/hero"
+import ProjectsV2 from "@/features/client/portfolio/presentation/components/projects"
+import AboutV2 from "@/features/client/portfolio/presentation/components/about"
+import ServicesV2 from "@/features/client/portfolio/presentation/components/services"
+import ContactV2 from "@/features/client/portfolio/presentation/components/contact"
+import FooterV2 from "@/features/client/portfolio/presentation/components/footer"
 
 // * Página principal del portafolio con el rediseño V2 (Editorial Tech & Bento Grid)
 export default function Home() {
