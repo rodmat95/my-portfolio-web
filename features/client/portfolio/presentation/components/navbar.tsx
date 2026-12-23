@@ -63,8 +63,8 @@ export default function NavbarV2() {
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
             RC
           </span>
-          <div> 
-            <span className="hidden sm:inline font-bold">Rodmat95</span>.dev
+          <div className="hidden sm:inline"> 
+            <span className="font-bold">Rodmat95</span>.dev
           </div>
         </a>
 

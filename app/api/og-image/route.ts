@@ -1,21 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-
-// * [SECURITY] Bloquea IPs privadas o locales para prevenir SSRF
-function isPrivateOrLocalHostname(hostname: string): boolean {
-  const lower = hostname.toLowerCase()
-  if (lower === "localhost" || lower === "127.0.0.1" || lower === "::1" || lower.endsWith(".local")) {
-    return true
-  }
-  const ipv4Match = lower.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/)
-  if (ipv4Match) {
-    const [, a, b] = ipv4Match.map(Number)
-    if (a === 10 || a === 127 || a === 0) return true
-    if (a === 172 && b >= 16 && b <= 31) return true
-    if (a === 192 && b === 168) return true
-    if (a === 169 && b === 254) return true
-  }
-  return false
-}
+import { validatePublicHttpUrl } from "@/core/shared/lib/url-security"
 
 // * Extrae el contenido de meta og:image o twitter:image del HTML
 function extractOgImage(html: string, baseUrl: string): string | null {
@@ -38,19 +22,8 @@ function extractOgImage(html: string, baseUrl: string): string | null {
 }
 
 export async function GET(request: NextRequest) {
-  const targetUrl = request.nextUrl.searchParams.get("url")
-  if (!targetUrl) {
-    return NextResponse.json({ ogImage: null }, { status: 400 })
-  }
-
-  let parsedUrl: URL
-  try {
-    parsedUrl = new URL(targetUrl)
-  } catch {
-    return NextResponse.json({ ogImage: null }, { status: 400 })
-  }
-
-  if ((parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") || isPrivateOrLocalHostname(parsedUrl.hostname)) {
+  const parsedUrl = validatePublicHttpUrl(request.nextUrl.searchParams.get("url"))
+  if (!parsedUrl) {
     return NextResponse.json({ ogImage: null }, { status: 400 })
   }
 

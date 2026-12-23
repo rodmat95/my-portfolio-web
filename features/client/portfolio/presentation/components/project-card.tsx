@@ -1,12 +1,11 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
-import Image from "next/image"
+import { useRef } from "react"
 import { motion } from "framer-motion"
 import { ExternalLink, Github } from "lucide-react"
 import { Badge } from "@/shared-ui/components/ui/badge"
-import { Skeleton } from "@/shared-ui/components/ui/skeleton"
 import { useLanguage } from "@/core/shared/context/language-context"
+import ProjectPreviewCanvas from "@/features/client/portfolio/presentation/components/project-preview-canvas"
 
 interface ProjectCardProps {
   title: string
@@ -31,48 +30,20 @@ export default function ProjectCard({
   repoUrl,
   reverse = false,
 }: ProjectCardProps) {
-  const [isHovered, setIsHovered] = useState(false)
-  const [imageLoaded, setImageLoaded] = useState(false)
-  const [isLoading, setIsLoading] = useState(true)
   const mockupRef = useRef<HTMLDivElement>(null)
   const { t } = useLanguage()
 
-  // Simulate scroll in mockup on hover
+  // * Efecto de zoom sutil en la vista previa al pasar el cursor
   const handleMouseEnter = () => {
-    setIsHovered(true)
     if (mockupRef.current) {
-      mockupRef.current.style.transform = "scale(1.08)"
+      mockupRef.current.style.transform = "scale(1.06)"
     }
   }
 
   const handleMouseLeave = () => {
-    setIsHovered(false)
     if (mockupRef.current) {
       mockupRef.current.style.transform = "scale(1)"
     }
-  }
-
-  // Simulate loading state for demonstration
-  useEffect(() => {
-    // Start with loading state
-    setIsLoading(true)
-
-    // If image is empty or placeholder, keep loading state longer
-    const loadingTime =
-      image && !image.includes("placeholder")
-        ? Math.random() * 1000 + 500
-        : // Random time between 500ms and 1500ms
-          Math.random() * 2000 + 1000 // Longer time for placeholders
-
-    const timer = setTimeout(() => {
-      setIsLoading(false)
-    }, loadingTime)
-
-    return () => clearTimeout(timer)
-  }, [image])
-
-  const handleImageLoad = () => {
-    setImageLoaded(true)
   }
 
   return (
@@ -89,44 +60,24 @@ export default function ProjectCard({
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
-        <div className="relative aspect-[4/3] rounded-lg overflow-hidden border shadow-lg transition-all duration-500 hover:shadow-xl">
-          <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent z-10" />
+        <div className="relative aspect-[16/10] rounded-lg overflow-hidden border shadow-lg transition-all duration-500 hover:shadow-xl">
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/20 to-transparent z-10" />
 
           {/* Device frame */}
           <div className="absolute inset-2 rounded-md overflow-hidden border-2 border-foreground/10 bg-background/80 backdrop-blur-sm">
-            {/* Loading skeleton */}
-            {isLoading && (
-              <div className="absolute inset-0 z-10 flex items-center justify-center">
-                <div className="w-full h-full">
-                  <Skeleton className="w-full h-full" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-12 h-12 rounded-full border-4 border-primary/30 border-t-primary animate-spin"></div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Scrollable content */}
+            {/* Preview Canvas */}
             <div
               ref={mockupRef}
-              className={`absolute inset-0 transition-transform duration-700 ease-in-out ${
-                !imageLoaded && !isLoading ? "opacity-0" : "opacity-100"
-              }`}
+              className="absolute inset-0 transition-transform duration-700 ease-in-out"
               style={{
                 transformOrigin: "center center",
                 height: "100%",
-                transition: "opacity 0.5s ease-in-out, transform 0.7s ease-in-out",
               }}
             >
-              <Image
-                src={image || "/shared/placeholder.svg?height=800&width=600"}
-                alt={title}
-                fill
-                className={`object-cover object-center transition-opacity duration-500 ${
-                  imageLoaded && !isLoading ? "opacity-100" : "opacity-0"
-                }`}
-                onLoad={handleImageLoad}
-                priority={false}
+              <ProjectPreviewCanvas
+                title={title}
+                liveUrl={liveUrl}
+                fallbackImage={image}
               />
             </div>
           </div>

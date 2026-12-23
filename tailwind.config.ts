@@ -132,6 +132,10 @@ const config = {
           "0%": { opacity: "0", transform: "translateY(20px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
+        "blur-in": {
+          "0%": { opacity: "0", filter: "blur(8px)" },
+          "100%": { opacity: "1", filter: "blur(0px)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -143,6 +147,7 @@ const config = {
         "gradient-shift": "gradient-shift 8s ease infinite",
         "scroll-down": "scroll-down 2s ease-in-out infinite",
         "fade-in-up": "fade-in-up 0.6s ease-out",
+        "blur-in": "blur-in 0.35s ease-out forwards",
       },
       typography: {
         DEFAULT: {

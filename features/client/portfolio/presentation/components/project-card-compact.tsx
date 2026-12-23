@@ -1,13 +1,10 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import Image from "next/image"
+import { useState } from "react"
 import { motion } from "framer-motion"
 import { Badge } from "@/shared-ui/components/ui/badge"
-import { Skeleton } from "@/shared-ui/components/ui/skeleton"
-import { useLanguage } from "@/core/shared/context/language-context"
 import type { Project } from "@/core/shared/lib/projects"
-import { useProjectImage } from "@/features/client/portfolio/presentation/hooks/use-project-image"
+import ProjectPreviewCanvas from "@/features/client/portfolio/presentation/components/project-preview-canvas"
 
 interface ProjectCardCompactProps {
   project: Project
@@ -16,34 +13,7 @@ interface ProjectCardCompactProps {
 }
 
 export default function ProjectCardCompact({ project, index, onClick }: ProjectCardCompactProps) {
-  const resolvedImage = useProjectImage(project.image, project.live_url)
   const [isHovered, setIsHovered] = useState(false)
-  const [imageLoaded, setImageLoaded] = useState(false)
-  const [isLoading, setIsLoading] = useState(true)
-  const { t } = useLanguage()
-
-  // Simulate loading state for demonstration
-  useEffect(() => {
-    // Start with loading state
-    setIsLoading(true)
-
-    // If image is empty or placeholder, keep loading state longer
-    const loadingTime =
-      project.image && !project.image.includes("placeholder")
-        ? Math.random() * 1000 + 500
-        : // Random time between 500ms and 1500ms
-          Math.random() * 2000 + 1000 // Longer time for placeholders
-
-    const timer = setTimeout(() => {
-      setIsLoading(false)
-    }, loadingTime)
-
-    return () => clearTimeout(timer)
-  }, [project.image])
-
-  const handleImageLoad = () => {
-    setImageLoaded(true)
-  }
 
   return (
     <motion.div
@@ -55,20 +25,10 @@ export default function ProjectCardCompact({ project, index, onClick }: ProjectC
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="relative aspect-[4/3] rounded-lg overflow-hidden border shadow-md transition-all duration-300 group-hover:shadow-lg">
-        {/* Loading skeleton */}
-        {isLoading && (
-          <div className="absolute inset-0 z-20 flex items-center justify-center">
-            <Skeleton className="w-full h-full" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-10 h-10 rounded-full border-4 border-primary/30 border-t-primary animate-spin"></div>
-            </div>
-          </div>
-        )}
-
+      <div className="relative aspect-[16/10] rounded-lg overflow-hidden border shadow-md transition-all duration-300 group-hover:shadow-lg">
         {/* Overlay */}
         <div
-          className={`absolute inset-0 bg-black/50 backdrop-blur-sm z-10 flex items-center justify-center transition-all duration-300 ${
+          className={`absolute inset-0 bg-black/50 backdrop-blur-sm z-20 flex items-center justify-center transition-all duration-300 ${
             isHovered ? "opacity-100" : "opacity-0"
           }`}
         >
@@ -91,23 +51,19 @@ export default function ProjectCardCompact({ project, index, onClick }: ProjectC
           </div>
         </div>
 
-        {/* Image */}
-        <Image
-          src={resolvedImage || "/shared/placeholder.svg?height=800&width=600"}
-          alt={project.title}
-          fill
-          unoptimized={!project.image}
-          className={`object-cover object-top transition-all duration-500 group-hover:scale-105 ${
-            imageLoaded && !isLoading ? "opacity-100" : "opacity-0"
-          }`}
-          onLoad={handleImageLoad}
+        {/* Preview Canvas */}
+        <ProjectPreviewCanvas
+          title={project.title}
+          liveUrl={project.live_url}
+          fallbackImage={project.image}
+          className="transition-transform duration-500 group-hover:scale-105"
         />
 
         {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/30 to-transparent z-[5]" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/90 via-background/30 to-transparent z-[15]" />
 
         {/* Tech badges */}
-        <div className="absolute top-3 left-3 right-3 z-[6] flex flex-wrap gap-1">
+        <div className="absolute top-3 left-3 right-3 z-[16] flex flex-wrap gap-1">
           {project.technologies.slice(0, 2).map((tech, i) => (
             <Badge key={i} variant="secondary" className="bg-background/80 backdrop-blur-sm text-xs">
               {tech}
