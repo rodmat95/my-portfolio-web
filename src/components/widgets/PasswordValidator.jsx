@@ -22,8 +22,11 @@ const PasswordValidator = () => {
     validLength && hasLowercase && hasUppercase && hasNumber && hasSpecialChar;
 
   return (
-    <div className="grid place-items-center focus:outline-none">
-      <form className="max-w-80 shadow w-auto h-60 m-auto rounded-[10px]">
+    <div className="grid place-items-center w-full focus:outline-none">
+      <form
+        onSubmit={(e) => e.preventDefault()}
+        className="max-w-80 w-full m-auto rounded-[10px]"
+      >
         <label className="block font-bold mb-2.5" htmlFor="password">
           Contraseña
         </label>

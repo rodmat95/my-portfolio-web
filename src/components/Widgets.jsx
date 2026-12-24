@@ -1,6 +1,7 @@
 import QRGenerator from "./widgets/QRGenerator";
 import PasswordGenerator from "./widgets/PasswordGenerator";
 import PasswordValidator from "./widgets/PasswordValidator";
+import ColorConverter from "./widgets/ColorConverter";
 
 const Widgets = () => {
   const widgetComponents = [
@@ -19,6 +20,11 @@ const Widgets = () => {
       name: "Validador de Contraseñas",
       description: "Verifica la fortaleza de tus contraseñas.",
     },
+    {
+      component: <ColorConverter />,
+      name: "Conversor de Color",
+      description: "Selecciona un color y obtén su código HEX, RGB y HSL.",
+    },
   ];
 
   return (
@@ -36,8 +42,8 @@ const Widgets = () => {
               key={index}
               className="bg-zinc-800 rounded-xl shadow-lg overflow-hidden"
             >
-              <figure className="bg-zinc-950 aspect-w-1 aspect-h-1 rounded-xl overflow-hidden">
-                <div className="flex justify-center items-center w-full h-full p-5 object-cover transition duration-250 ease">
+              <figure className="bg-zinc-950 h-[400px] rounded-xl overflow-hidden flex items-center justify-center">
+                <div className="flex justify-center items-center w-full h-full p-5">
                   {widget.component}
                 </div>
               </figure>

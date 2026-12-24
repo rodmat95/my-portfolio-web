@@ -1,41 +1,24 @@
 import { useState, useEffect } from "react";
 import { Icon } from "@iconify/react";
 
-import ReneWorkflow from "./Projects/ReneWorkflow";
-import BillCRM from "./Projects/BillCRM";
-import TiendaLTE from "./Projects/TiendaLTE";
-import TrucksGPS from "./Projects/TrucksGPS";
+import ProjectModal from "./Projects/ProjectModal";
+import projectsData from "../data/projects.json";
 
-import project1 from "../assets/images/project-1.jpg";
-import project2 from "../assets/images/project-2.jpg";
-import project3 from "../assets/images/project-3.png";
-import project4 from "../assets/images/project-4.png";
-// import project5 from "../assets/images/project-5.png";
-// import project6 from "../assets/images/project-6.png";
-// import project7 from "../assets/images/project-7.png";
-// import project8 from "../assets/images/project-8.jpg";
-// import project9 from "../assets/images/project-9.png";
+// * Mapeo de categorías del JSON a etiquetas visibles en español
+const CATEGORY_LABELS = {
+  todo: "Todo",
+  web: "Web",
+  ecommerce: "E-commerce",
+  desktop: "Escritorio",
+  mobile: "Móvil",
+};
+
+const CATEGORIES = ["todo", "web", "ecommerce", "desktop", "mobile"];
 
 const Portfolio = () => {
-  const [showReneWorkflow, setShowReneWorkflow] = useState(false);
-  const [showBillCRM, setShowBillCRM] = useState(false);
-  const [showTiendaLTE, setShowTiendaLTE] = useState(false);
-  const [showTrucksGPS, setShowTrucksGPS] = useState(false);
-
+  const [selectedProject, setSelectedProject] = useState(null);
   const [activeFilter, setActiveFilter] = useState("todo");
   const [isActive, setIsActive] = useState(false);
-
-  const projects = [
-    { id: 1, title: "TiendaLTE", category: "web", image: project1 },
-    { id: 2, title: "ReneWorkflow", category: "escritorio", image: project2 },
-    { id: 3, title: "TrucksGPS", category: "móvil", image: project3 },
-    { id: 4, title: "BillCRM", category: "escritorio", image: project4 },
-    //{ id: 5, title: "Finance", category: "web", image: project5 },
-    //{ id: 6, title: "MetaSpark", category: "escritorio", image: project6 },
-    //{ id: 7, title: "Summary", category: "web", image: project7 },
-    //{ id: 8, title: "Task Manager", category: "móvil", image: project8 },
-    //{ id: 9, title: "Arrival", category: "web", image: project9 },
-  ];
 
   const filterProjects = (category) => {
     setActiveFilter(category);
@@ -44,48 +27,24 @@ const Portfolio = () => {
 
   const filteredProjects =
     activeFilter === "todo"
-      ? projects
-      : projects.filter((project) => project.category === activeFilter);
-
-  const openPopup = (projectId) => {
-    switch (projectId) {
-      case 1:
-        setShowTiendaLTE(true);
-        break;
-      case 2:
-        setShowReneWorkflow(true);
-        break;
-      case 3:
-        setShowTrucksGPS(true);
-        break;
-      case 4:
-        setShowBillCRM(true);
-        break;
-      default:
-        break;
-    }
-  };
-
-  const closePopups = () => {
-    setShowTiendaLTE(false);
-    setShowReneWorkflow(false);
-    setShowTrucksGPS(false);
-    setShowBillCRM(false);
-  };
-
-  const handleEscKey = (event) => {
-    if (event.key === "Escape") {
-      closePopups();
-    }
-  };
+      ? projectsData
+      : projectsData.filter((project) => project.category === activeFilter);
 
   useEffect(() => {
+    const handleEscKey = (event) => {
+      if (event.key === "Escape") {
+        setSelectedProject(null);
+      }
+    };
+
     document.addEventListener("keydown", handleEscKey);
-    // Limpiar el evento al desmontar el componente
     return () => {
       document.removeEventListener("keydown", handleEscKey);
     };
-  });
+  }, []);
+
+  const hasValidImage = (image) =>
+    Boolean(image && image !== "/placeholder.svg");
 
   return (
     <article className="text-gray-200 text-left">
@@ -97,7 +56,7 @@ const Portfolio = () => {
 
       <section>
         <ul className="hidden md:flex justify-start items-center gap-6 pl-2 mb-8">
-          {["todo", "escritorio", "móvil", "web"].map((category) => (
+          {CATEGORIES.map((category) => (
             <li key={category}>
               <button
                 onClick={() => filterProjects(category)}
@@ -105,7 +64,7 @@ const Portfolio = () => {
                   activeFilter === category ? "text-sky-500" : "text-gray-300"
                 }`}
               >
-                {category.charAt(0).toUpperCase() + category.slice(1)}
+                {CATEGORY_LABELS[category]}
               </button>
             </li>
           ))}
@@ -118,9 +77,7 @@ const Portfolio = () => {
             }`}
             onClick={() => setIsActive(!isActive)}
           >
-            <div className="capitalize">
-              {activeFilter === "todo" ? "todo" : activeFilter}
-            </div>
+            <div>{CATEGORY_LABELS[activeFilter]}</div>
             <div>
               <Icon
                 icon="uiw:down"
@@ -136,15 +93,15 @@ const Portfolio = () => {
               isActive ? "visible opacity-100" : "invisible opacity-0"
             }`}
           >
-            {["todo", "escritorio", "móvil", "web"].map((category) => (
+            {CATEGORIES.map((category) => (
               <li key={category}>
                 <button
                   onClick={() => filterProjects(category)}
-                  className={`bg-zinc-900 text-gray-300 text-start text-sm font-light capitalize w-full py-2 px-2.5 rounded-lg hover:bg-zinc-700 ${
-                    activeFilter === category ? "font-semibold" : ""
+                  className={`bg-zinc-900 text-gray-300 text-start text-sm font-light w-full py-2 px-2.5 rounded-lg hover:bg-zinc-700 ${
+                    activeFilter === category ? "font-semibold text-sky-500" : ""
                   }`}
                 >
-                  {category.charAt(0).toUpperCase() + category.slice(1)}
+                  {CATEGORY_LABELS[category]}
                 </button>
               </li>
             ))}
@@ -155,24 +112,27 @@ const Portfolio = () => {
           {filteredProjects.map((project) => (
             <li
               key={project.id}
-              className={`transition-transform duration-200 ease-in-out ${
-                activeFilter === project.category || activeFilter === "todo"
-                  ? "block animate-scaleUp"
-                  : "hidden"
-              }`}
+              className="block animate-scaleUp transition-transform duration-200 ease-in-out"
               data-category={project.category}
             >
               <button
                 className="w-full text-left"
-                onClick={() => openPopup(project.id)}
+                onClick={() => setSelectedProject(project)}
               >
-                <div className="relative overflow-hidden rounded-xl mb-4">
-                  <figure className="relative w-full rounded-xl overflow-hidden transition-transform duration-300 transform hover:scale-110">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover"
-                    />
+                <div className="relative w-full h-44 sm:h-48 overflow-hidden rounded-xl mb-4 bg-zinc-800">
+                  <figure className="relative w-full h-full rounded-xl overflow-hidden transition-transform duration-300 transform hover:scale-110">
+                    {hasValidImage(project.image) ? (
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-zinc-800 text-zinc-500">
+                        <Icon icon="ph:code-bold" className="text-4xl" />
+                      </div>
+                    )}
                     <div className="absolute top-0 left-0 w-full h-full bg-black/50 z-10 opacity-0 transition-opacity duration-300 hover:opacity-100 flex items-center justify-center">
                       <div className="bg-zinc-700 rounded-xl p-4">
                         <Icon icon="ph:eye" className="text-sky-500 text-xl" />
@@ -180,11 +140,9 @@ const Portfolio = () => {
                     </div>
                   </figure>
                 </div>
-                <h3 className="text-base capitalize leading-snug">
-                  {project.title}
-                </h3>
+                <h3 className="text-base leading-snug">{project.title}</h3>
                 <p className="text-sm font-light text-gray-400">
-                  {project.category}
+                  {CATEGORY_LABELS[project.category] || project.category}
                 </p>
               </button>
             </li>
@@ -194,34 +152,13 @@ const Portfolio = () => {
 
       <div
         className={`fixed inset-0 flex items-center justify-center z-50 transition-opacity duration-300 ${
-          showReneWorkflow ? "opacity-100" : "opacity-0 pointer-events-none"
+          selectedProject ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       >
-        <ReneWorkflow show={showReneWorkflow} onClose={closePopups} />
-      </div>
-
-      <div
-        className={`fixed inset-0 flex items-center justify-center z-50 transition-opacity duration-300 ${
-          showBillCRM ? "opacity-100" : "opacity-0 pointer-events-none"
-        }`}
-      >
-        <BillCRM show={showBillCRM} onClose={closePopups} />
-      </div>
-
-      <div
-        className={`fixed inset-0 flex items-center justify-center z-50 transition-opacity duration-300 ${
-          showTiendaLTE ? "opacity-100" : "opacity-0 pointer-events-none"
-        }`}
-      >
-        <TiendaLTE show={showTiendaLTE} onClose={closePopups} />
-      </div>
-
-      <div
-        className={`fixed inset-0 flex items-center justify-center z-50 transition-opacity duration-300 ${
-          showTrucksGPS ? "opacity-100" : "opacity-0 pointer-events-none"
-        }`}
-      >
-        <TrucksGPS show={showTrucksGPS} onClose={closePopups} />
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
       </div>
     </article>
   );

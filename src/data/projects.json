@@ -1,0 +1,168 @@
+[
+  {
+    "id": "495d8234-3813-4924-9445-b541c08895e1",
+    "title": "Octa Inversiones",
+    "description": "Plataforma integral de gestión, ventas y facturación electrónica para autopartes. Cuenta con control de roles configurable, punto de venta (POS) rápido con escaneo de códigos de barra, facturación electrónica activa con SUNAT vía Nubefact, gestión de inventario con códigos de barra y fichas técnicas, CRM de clientes con consulta RUC/DNI en tiempo real, catálogo público de productos y auditoría de acciones del sistema.",
+    "goal": "Desarrollar un sistema unificado y eficiente para centralizar la administración comercial y operativa de un negocio de autopartes, permitiendo agilizar las ventas diarias en mostrador, automatizar al 100% la facturación electrónica SUNAT y mantener el control riguroso del inventario físico y sus movimientos de stock en tiempo real.",
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "Prisma",
+      "Nubefact",
+      "APIPeru",
+      "Resend"
+    ],
+    "category": "web",
+    "results": "Se logró digitalizar e integrar todo el flujo del negocio. La facturación electrónica con Nubefact y la consulta directa de RUC/DNI redujeron significativamente los tiempos de atención. La implementación de códigos de barra optimizó la precisión del inventario, y el catálogo público permitió exhibir los productos sin requerir autenticación, impulsando el alcance comercial de la empresa de manera segura.",
+    "image": "https://iwdujlkruiuxvbndzgxn.supabase.co/storage/v1/object/public/portfolio/Octa-Inversiones.webp",
+    "live_url": "https://octainversiones.vercel.app",
+    "repo_url": "https://github.com/rodmat95/octa-inversiones",
+    "featured": true,
+    "created_at": "2026-07-02 18:54:39.641434+00"
+  },
+  {
+    "id": "25740bcb-47fa-4d61-a828-c7eabc2a31e5",
+    "title": "Código 10.32",
+    "description": "Plataforma web integral diseñada para modernizar la presencia digital de la asociación de bomberos. Actúa como centro de información, galería histórica y visita virtual interactiva de 360°, permitiendo a la comunidad explorar la estación y conocer el equipamiento y a los protagonistas de la institución. Cuenta con gestión de contenido para actualizaciones autónomas.",
+    "goal": "Los objetivos principales fueron fomentar la transparencia y el acercamiento con la comunidad abriendo las puertas de la estación virtualmente, modernizar la imagen institucional con una web \"mobile-first\", facilitar la gestión interna de la información sin dependencia técnica constante, y asegurar la preservación histórica del legado del cuerpo de bomberos.",
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Marzipano",
+      "Cloudflare R2",
+      "Resend",
+      "Vercel"
+    ],
+    "category": "web",
+    "results": "",
+    "image": "https://iwdujlkruiuxvbndzgxn.supabase.co/storage/v1/object/public/portfolio/Codigo-1032.webp",
+    "live_url": "https://codigo1032.vercel.app",
+    "repo_url": "https://github.com/rodmat95/firefighter-website",
+    "featured": true,
+    "created_at": "2025-12-28 21:53:32.164287+00"
+  },
+  {
+    "id": "39cb7dbb-a2a1-4cde-bbb6-d0bfe5e309b4",
+    "title": "M&B Service",
+    "description": "Sitio web oficial de M&B Service, una empresa especializada en eventos empresariales enfocados en coyuntura política y análisis estratégico. La landing page presenta sus servicios, eventos destacados y facilita el contacto con clientes potenciales.",
+    "goal": "Diseñar una landing page moderna y profesional que comunique claramente la propuesta de valor de M&B Service, muestre su experiencia en organización de eventos y facilite la interacción con clientes interesados.",
+    "technologies": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Vercel"
+    ],
+    "category": "web",
+    "results": "",
+    "image": "https://iwdujlkruiuxvbndzgxn.supabase.co/storage/v1/object/public/portfolio/M&B-Service.webp",
+    "live_url": "https://mybservicesac.vercel.app",
+    "repo_url": "https://github.com/rodmat95/MB-Service",
+    "featured": true,
+    "created_at": "2025-05-09 03:18:11+00"
+  },
+  {
+    "id": "1aa012c6-a74a-4d61-86dd-db02b0ccf41e",
+    "title": "Rackleton Shop",
+    "description": "Plataforma de comercio electrónico enfocada en deportes de raqueta como tenis, bádminton, squash y pádel. Ofrece una experiencia de compra responsiva con filtros adaptativos y un panel de administración autogestionable para la gestión de contenidos y productos.",
+    "goal": "Desarrollar una tienda online moderna y especializada que permita a los usuarios explorar y adquirir productos deportivos de forma intuitiva, mientras que los administradores pueden gestionar el contenido y el inventario de manera eficiente.",
+    "technologies": [
+      "React",
+      "Tailwind CSS",
+      "Firebase",
+      "NoSQL"
+    ],
+    "category": "ecommerce",
+    "results": null,
+    "image": "https://iwdujlkruiuxvbndzgxn.supabase.co/storage/v1/object/public/portfolio/Racketlon-Shop.webp",
+    "live_url": "https://racketlon-shop.web.app",
+    "repo_url": "https://github.com/rodmat95/racketlon-shop",
+    "featured": true,
+    "created_at": "2025-05-09 03:17:52+00"
+  },
+  {
+    "id": "26a650e0-3e42-4bdd-ac6d-f5e821b71778",
+    "title": "Chris Walker",
+    "description": "Landing page de booking de alta frecuencia y portafolio para editor de video especializado en retención algorítmica (YouTube 16:9, Shorts, Reels, TikTok y Ads de conversión), diseñada bajo estética táctica Cyberpunk.",
+    "goal": "",
+    "technologies": [
+      "React",
+      "Vite",
+      "TypeScript",
+      "Tailwind CSS",
+      "Radix UI",
+      "Vercel"
+    ],
+    "category": "web",
+    "results": "",
+    "image": "https://iwdujlkruiuxvbndzgxn.supabase.co/storage/v1/object/public/portfolio/Chris-Walker.webp",
+    "live_url": "https://chriswalker.vercel.app/",
+    "repo_url": "https://github.com/rodmat95/chriswalker-folio",
+    "featured": false,
+    "created_at": "2026-12-20 00:36:58.975351+00"
+  },
+  {
+    "id": "80a4360d-5a1a-46af-b1d7-9c8d71faf107",
+    "title": "Tienda Virtual Multivendedor",
+    "description": "Una plataforma E-commerce al estilo Mercado Libre, donde cualquier usuario puede registrarse como comprador o vendedor para gestionar productos y realizar transacciones de forma segura y eficiente.",
+    "goal": "Desarrollar una plataforma robusta y flexible que permita el comercio electrónico entre múltiples usuarios, ofreciendo una experiencia fluida tanto en la vista pública como en el panel administrativo.",
+    "technologies": [
+      "PHP",
+      "Laravel",
+      "Livewire",
+      "MySQL",
+      "Tailwind CSS",
+      "Bootstrap",
+      "Jetstream"
+    ],
+    "category": "ecommerce",
+    "results": null,
+    "image": "https://iwdujlkruiuxvbndzgxn.supabase.co/storage/v1/object/public/portfolio/Tienda-Virtual-Multivendedor.webp",
+    "live_url": "#",
+    "repo_url": "https://github.com/rodmat95/tienda",
+    "featured": false,
+    "created_at": "2025-05-09 03:17:33+00"
+  },
+  {
+    "id": "ce71cb04-cc57-4312-9ce3-3144c0353511",
+    "title": "Sistema de Recepción Clínica",
+    "description": "Aplicación de escritorio para Windows diseñada para optimizar la recepción y gestión de pacientes en clínicas de atención especializada, facilitando el acceso a historiales, citas y reportes administrativos.",
+    "goal": "Agilizar el proceso de admisión de pacientes, mejorar el control de citas y permitir una gestión centralizada y eficiente de datos clínicos y administrativos desde una interfaz amigable.",
+    "technologies": [
+      "C#",
+      ".NET Framework",
+      "SQL Server",
+      "Microsoft Visual Studio"
+    ],
+    "category": "desktop",
+    "results": null,
+    "image": "https://iwdujlkruiuxvbndzgxn.supabase.co/storage/v1/object/public/portfolio/Sistema-de-Recepcion-Clinica.webp",
+    "live_url": "#",
+    "repo_url": "https://github.com/rodmat95/Clinica-Rene",
+    "featured": false,
+    "created_at": "2025-05-09 00:19:31.690339+00"
+  },
+  {
+    "id": "9e720e94-8df5-4736-b332-d8ef6f597649",
+    "title": "TrucksGPS",
+    "description": "Aplicación móvil para la gestión integral de flotas de transporte de carga, enfocada en la eficiencia operativa, el control en tiempo real y la toma de decisiones basada en datos.",
+    "goal": "Optimizar la administración de vehículos de carga mediante una plataforma móvil segura y en tiempo real que centraliza documentación, rutas y monitoreo del desempeño.",
+    "technologies": [
+      "Java",
+      "Firebase",
+      "Android Studio",
+      "Google Maps"
+    ],
+    "category": "mobile",
+    "results": null,
+    "image": "https://iwdujlkruiuxvbndzgxn.supabase.co/storage/v1/object/public/portfolio/TrucksGPS.webp",
+    "live_url": "#",
+    "repo_url": "https://github.com/rodmat95/TrucksGPS",
+    "featured": false,
+    "created_at": "2025-05-08 00:36:14.502656+00"
+  }
+]
