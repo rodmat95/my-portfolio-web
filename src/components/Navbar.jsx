@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import About from "./About";
 import Resume from "./Resume";
 import Portfolio from "./Portfolio";
+import Widgets from "./Widgets";
 import Contact from "./Contact";
 
 const Navbar = () => {
@@ -17,6 +18,8 @@ const Navbar = () => {
         return <Resume />;
       case "Portfolio":
         return <Portfolio />;
+      case "Widgets":
+        return <Widgets />;
       case "Contact":
         return <Contact />;
       default:
@@ -60,6 +63,17 @@ const Navbar = () => {
               onClick={() => setActiveComponent("Portfolio")}
             >
               Portafolio
+            </button>
+          </li>
+
+          <li>
+            <button
+              className={`text-gray-300 hover:text-gray-400 ${
+                activeComponent === "Widgets" ? "text-sky-500" : ""
+              }`}
+              onClick={() => setActiveComponent("Widgets")}
+            >
+              Widgets
             </button>
           </li>
 
