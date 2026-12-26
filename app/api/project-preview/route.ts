@@ -19,6 +19,9 @@ export async function GET(request: NextRequest) {
   microlinkUrl.searchParams.set("viewport.width", "1440")
   microlinkUrl.searchParams.set("viewport.height", "900")
   microlinkUrl.searchParams.set("colorScheme", colorScheme)
+  // * Espera a que la red y la hidratación de SPAs terminen antes de capturar
+  microlinkUrl.searchParams.set("waitUntil", "networkidle2")
+  microlinkUrl.searchParams.set("waitForTimeout", "1000")
 
   const headers: HeadersInit = {
     Accept: "image/webp,image/png,image/*;q=0.8",

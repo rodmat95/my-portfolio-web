@@ -120,6 +120,13 @@ export default function ProjectPreviewCanvas({
     img.onload = () => {
       window.clearTimeout(timeoutId)
       if (cancelled) return
+
+      if (img.naturalWidth === 0 || img.naturalHeight === 0) {
+        failedScreenshotCache.add(previewUrl)
+        setStatus("fallback")
+        return
+      }
+
       loadedScreenshotCache.set(previewUrl, img)
 
       const canvas = canvasRef.current
