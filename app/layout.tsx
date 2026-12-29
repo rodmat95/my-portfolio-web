@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     template: "%s | Rodrigo Chavarry",
   },
   description:
-    "Portafolio profesional de Rodrigo Chavarry. Desarrollo aplicaciones web modernas, rápidas y escalables con React, Next.js y TypeScript.",
+    "Portafolio profesional de Rodrigo Chavarry. Desarrollo aplicaciones web modernas, rápidas y escalables, enfocadas en arquitectura limpia, rendimiento y experiencia de usuario.",
   alternates: {
     canonical: "/",
   },
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
     "Desarrollador Web",
     "Full Stack Developer",
     "Frontend Developer",
-    "React Developer",
-    "Next.js",
+    "Backend Developer",
+    "Arquitectura Web",
     "TypeScript",
     "Portafolio Web",
     "Rodrigo Chavarry",
@@ -58,16 +58,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_PE",
     url: SITE_URL,
-    title: "Rodrigo Chavarry | Desarrollador Web Full Stack Next.js",
+    title: "Rodrigo Chavarry | Desarrollador Web Full Stack",
     description:
-      "Portafolio profesional de Rodrigo Chavarry. Aplicaciones web modernas, rápidas y escalables con React, Next.js y TypeScript.",
+      "Portafolio profesional de Rodrigo Chavarry. Aplicaciones web modernas, rápidas y escalables, adaptando la arquitectura y tecnologías a cada proyecto.",
     siteName: "Rodrigo Chavarry | Rodmat95",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rodrigo Chavarry | Desarrollador Web Full Stack Next.js",
+    title: "Rodrigo Chavarry | Desarrollador Web Full Stack",
     description:
-      "Portafolio profesional de Rodrigo Chavarry. Aplicaciones web modernas, rápidas y escalables con React, Next.js y TypeScript.",
+      "Portafolio profesional de Rodrigo Chavarry. Aplicaciones web modernas, rápidas y escalables, enfocadas en rendimiento y experiencia de usuario.",
     creator: "@rodmat95",
   },
   robots: {
@@ -110,7 +110,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           "https://linkedin.com/in/rodrigochavarry",
         ],
         description:
-          "Desarrollador Web Full Stack especializado en aplicaciones web modernas, responsivas y de alto rendimiento con React, Next.js y TypeScript.",
+          "Desarrollador Web Full Stack especializado en diseñar y construir aplicaciones web modernas, responsivas y de alto rendimiento, adaptando la arquitectura y tecnologías a cada proyecto.",
       },
       {
         "@type": "WebSite",
