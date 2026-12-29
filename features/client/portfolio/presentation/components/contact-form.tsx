@@ -28,9 +28,11 @@ export default function ContactForm() {
     setFormSuccess(null)
     setFormError(null)
 
+    const form = e.currentTarget
+
     try {
       // Obtener datos del formulario
-      const formData = new FormData(e.currentTarget)
+      const formData = new FormData(form)
 
       // Enviar datos del formulario usando la acción del servidor
       const response: SubmissionResponse = await submitContactForm(formData)
@@ -39,7 +41,7 @@ export default function ContactForm() {
         // Mostrar mensaje de éxito
         setFormSuccess(response.message)
         // Reiniciar formulario
-        e.currentTarget.reset()
+        form.reset()
         // Mostrar notificación toast
         toast({
           title: t("contact.form.success"),
